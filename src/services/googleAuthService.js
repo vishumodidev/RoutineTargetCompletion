@@ -11,7 +11,7 @@
  * - Mock mode fallback for local test environments
  */
 
-const GOOGLE_CLIENT_ID = (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_GOOGLE_CLIENT_ID) || '';
+const GOOGLE_CLIENT_ID = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GOOGLE_CLIENT_ID) || '';
 
 const SCOPES = [
   'https://www.googleapis.com/auth/calendar.events.readonly',

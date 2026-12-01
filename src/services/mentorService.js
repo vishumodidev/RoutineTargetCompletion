@@ -29,7 +29,7 @@ import {
   fallbackMentorWeeklyReview
 } from '../utils/mentorEngine.js';
 
-const isSheetsEnabled = typeof import.meta !== 'undefined' && !!import.meta?.env?.VITE_API_URL;
+const isSheetsEnabled = typeof import.meta !== 'undefined' && !!import.meta.env?.VITE_API_URL;
 
 export const mentorService = {
   PROPOSAL_TYPES,

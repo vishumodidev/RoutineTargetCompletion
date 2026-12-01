@@ -8,7 +8,7 @@ import {
 import { mockDb } from '../utils/mockDb.js';
 import api from './api.js';
 
-const isSheetsEnabled = typeof import.meta !== 'undefined' && !!import.meta?.env?.VITE_API_URL;
+const isSheetsEnabled = typeof import.meta !== 'undefined' && !!import.meta.env?.VITE_API_URL;
 
 export const achievementService = {
   getAchievements: async (userId) => {

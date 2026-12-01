@@ -4,7 +4,7 @@ import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { mockDb } from '../utils/mockDb.js';
 import api from './api.js';
 
-const isSheetsEnabled = typeof import.meta !== 'undefined' && !!import.meta?.env?.VITE_API_URL;
+const isSheetsEnabled = typeof import.meta !== 'undefined' && !!import.meta.env?.VITE_API_URL;
 
 export const authService = {
   login: async (email, password) => {

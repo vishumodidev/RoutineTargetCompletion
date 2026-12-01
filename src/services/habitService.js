@@ -15,7 +15,7 @@ import { mockDb } from '../utils/mockDb.js';
 import { getLevelDetails } from '../utils/index.js';
 import api from './api.js';
 
-const isSheetsEnabled = typeof import.meta !== 'undefined' && !!import.meta?.env?.VITE_API_URL;
+const isSheetsEnabled = typeof import.meta !== 'undefined' && !!import.meta.env?.VITE_API_URL;
 
 // Helper to calculate streak from logs array
 function calculateStreakFromLogs(userLogs) {

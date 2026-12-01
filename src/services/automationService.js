@@ -11,7 +11,7 @@
 import api from './api.js';
 import { mockDb } from '../utils/mockDb.js';
 
-const isSheetsEnabled = typeof import.meta !== 'undefined' && !!import.meta?.env?.VITE_API_URL;
+const isSheetsEnabled = typeof import.meta !== 'undefined' && !!import.meta.env?.VITE_API_URL;
 
 export const automationService = {
   /**
