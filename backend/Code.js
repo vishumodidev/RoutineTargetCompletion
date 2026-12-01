@@ -1610,7 +1610,7 @@ function handleAiGenerate(userId, payload) {
   }
 
   try {
-    var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(apiKey);
+    var models = ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-4-argon", "gemini-4-neon"];
     var requestBody = {
       contents: [
         {
@@ -1631,29 +1631,38 @@ function handleAiGenerate(userId, payload) {
       muteHttpExceptions: true
     };
 
-    var httpResponse = UrlFetchApp.fetch(url, options);
-    var statusCode = httpResponse.getResponseCode();
-    var responseText = httpResponse.getContentText();
+    var lastError = "";
+    for (var i = 0; i < models.length; i++) {
+      var modelName = models[i];
+      var url = "https://generativelanguage.googleapis.com/v1beta/models/" + modelName + ":generateContent?key=" + encodeURIComponent(apiKey);
+      var httpResponse = UrlFetchApp.fetch(url, options);
+      var statusCode = httpResponse.getResponseCode();
+      var responseText = httpResponse.getContentText();
 
-    if (statusCode < 200 || statusCode >= 300) {
-      return response({
-        success: false,
-        fallbackRequired: true,
-        error: "Gemini API error (" + statusCode + "): " + responseText
-      });
+      if (statusCode >= 200 && statusCode < 300) {
+        var geminiData = JSON.parse(responseText);
+        var rawText = "";
+        if (geminiData.candidates && geminiData.candidates.length > 0 && geminiData.candidates[0].content && geminiData.candidates[0].content.parts) {
+          rawText = geminiData.candidates[0].content.parts[0].text;
+        }
+        var parsedOutput = JSON.parse(rawText);
+        return response({
+          success: true,
+          data: parsedOutput,
+          model: modelName
+        });
+      }
+
+      lastError = "Gemini API error (" + statusCode + ") on " + modelName + ": " + responseText;
+      if (statusCode !== 404 && statusCode !== 429 && statusCode !== 503) {
+        break;
+      }
     }
 
-    var geminiData = JSON.parse(responseText);
-    var rawText = "";
-    if (geminiData.candidates && geminiData.candidates.length > 0 && geminiData.candidates[0].content && geminiData.candidates[0].content.parts) {
-      rawText = geminiData.candidates[0].content.parts[0].text;
-    }
-
-    var parsedOutput = JSON.parse(rawText);
     return response({
-      success: true,
-      data: parsedOutput,
-      model: "gemini-3.8-flash"
+      success: false,
+      fallbackRequired: true,
+      error: lastError
     });
   } catch (err) {
     return response({
