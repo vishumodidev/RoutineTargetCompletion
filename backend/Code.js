@@ -1610,7 +1610,7 @@ function handleAiGenerate(userId, payload) {
   }
 
   try {
-    var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
+    var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(apiKey);
     var requestBody = {
       contents: [
         {
@@ -1653,7 +1653,7 @@ function handleAiGenerate(userId, payload) {
     return response({
       success: true,
       data: parsedOutput,
-      model: "gemini-2.5-flash"
+      model: "gemini-3.8-flash"
     });
   } catch (err) {
     return response({
